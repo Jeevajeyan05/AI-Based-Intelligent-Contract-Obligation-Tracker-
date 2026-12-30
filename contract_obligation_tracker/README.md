@@ -1,8 +1,11 @@
 # AI-Based Intelligent Contract Obligation Tracker
 
+**Live Website:** https://ai-based-intelligent-contract-obligation-ixzj.onrender.com
+
 A Flask application for private contract libraries, document text extraction, AI-assisted obligation discovery, task tracking, reminders, and reporting.
 
 ## Features
+
 - User registration, login, logout and per-user data isolation
 - PDF and DOCX upload and text extraction
 - Transparent baseline NLP/pattern-based clause and obligation discovery
@@ -14,11 +17,13 @@ A Flask application for private contract libraries, document text extraction, AI
 - SQLite by default; MySQL can be configured through `DATABASE_URL`
 
 ## Requirements
+
 - Python 3.10+
 - VS Code (optional)
 - Internet connection for Bootstrap and Google Fonts CDN assets
 
-## Windows setup (PowerShell)
+## Windows Setup (PowerShell)
+
 ```powershell
 cd contract_obligation_tracker
 py -3 -m venv .venv
@@ -28,16 +33,19 @@ pip install -r requirements.txt
 Copy-Item .env.example .env
 python app.py
 ```
+
 Open http://127.0.0.1:5000
 
-If PowerShell blocks activation, run:
+If PowerShell blocks activation:
+
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .venv\Scripts\Activate.ps1
 ```
 
-## Windows setup (Command Prompt)
-```bat
+## Windows Setup (Command Prompt)
+
+```cmd
 cd contract_obligation_tracker
 py -3 -m venv .venv
 .venv\Scripts\activate.bat
@@ -47,39 +55,55 @@ copy .env.example .env
 python app.py
 ```
 
-## Optional spaCy English model
-The app still works without the model. To enable extra entity extraction:
+## Optional spaCy English Model
+
+The app works without this model. To enable additional entity extraction:
+
 ```bash
 python -m spacy download en_core_web_sm
 ```
 
-## MySQL configuration
-Create a database and set in `.env`:
-```env
+## MySQL Configuration
+
+Create a database and set the following in `.env`:
+
+```text
 DATABASE_URL=mysql+pymysql://USERNAME:PASSWORD@HOST:3306/contract_tracker
 ```
+
 Install the MySQL driver:
+
 ```bash
 pip install pymysql
 ```
+
 Never commit `.env` or real credentials.
 
-## Reminder job
+## Reminder Job
+
 In-app reminders are generated when the Notifications page is opened. For a daily scheduled reminder sweep, run:
+
 ```bash
 flask --app app check-reminders
 ```
-Schedule this command daily using Windows Task Scheduler or your production scheduler. Email SMTP settings are included in `.env.example` for a future email delivery extension; this starter currently creates in-app reminders.
 
-## Important limitations
-- Baseline extraction uses text patterns and keyword-based NLP plus optional spaCy entities. It is not a legal-grade language model and does not guarantee all obligations, dates, amounts, or parties are found.
-- Scanned/image-only PDFs need OCR; this starter reports little/no text when the PDF has no embedded text. OCR is not enabled by default.
+Schedule this command daily using Windows Task Scheduler or your production scheduler.
+
+## Important Limitations
+
+- Baseline extraction uses text patterns and keyword-based NLP plus optional spaCy entities. It is not a legal-grade language model.
+- Scanned/image-only PDFs need OCR, which is not enabled by default.
 - Always verify extracted findings against the signed source contract. This software does not provide legal advice.
-- For production, set a strong SECRET_KEY, disable debug mode, use persistent private object storage for uploads, configure HTTPS, backups, rate limiting, CSRF protection, and a managed database.
+- For production, configure a strong SECRET_KEY, persistent private object storage, HTTPS, backups, rate limiting, CSRF protection, and a managed database.
 
 ## Deployment
-A basic Gunicorn start command is:
+
+This application can be deployed using Render.
+
+**Gunicorn Start Command:**
+
 ```bash
 gunicorn app:app
 ```
-Set environment variables in Render. SQLite local files are not suitable for ephemeral production hosting; configure managed MySQL and persistent private file storage.
+
+SQLite local files are not suitable for ephemeral production hosting. Configure a managed database and persistent private file storage for production.
